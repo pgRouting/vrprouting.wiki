@@ -128,6 +128,22 @@ CREATE FUNCTION usesavedplan() RETURNS trigger AS $$
 $$ LANGUAGE plpythonu;
 ```
 ## Utility Functions
+The command `print` does not work in PL/Python. The Python module `plpy` implements these functions to manage errors and messages.
+* plpy.debug
+* plpy.log
+* plpy.info
+* plpy.notice
+* plpy.warning
+* plpy.error
+* plpy.fatal
+* plpy.debug
 
+The message functions plpy.error and plpy.fatal raise a Python exception which, if uncaught, propagates out to the calling query, causing the current transaction or subtransaction to be aborted. The functions raise plpy.ERROR(msg) and raise plpy.FATAL(msg) are equivalent to calling plpy.error and plpy.fatal, respectively. The other message functions only generate messages of different priority levels. 
 
+For More Information refer to [Utility Functions](https://www.postgresql.org/docs/current/plpython-util.html)
+
+### References
+* https://greenplum.docs.pivotal.io/6-3/analytics/pl_python.html
+* https://www.postgresql.org/docs/current/plpython.html
+* https://stackoverflow.com/questions/8032293/how-to-install-3rd-party-module-for-postgres-pl-python
 
