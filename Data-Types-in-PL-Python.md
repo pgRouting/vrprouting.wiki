@@ -193,5 +193,5 @@ $$ LANGUAGE plpython3u;
 (5 rows)
 ```
 
-for more details refer to [Data Types](https://www.postgresql.org/docs/current/plpython-data.html)
+For more details refer to [Data Types](https://www.postgresql.org/docs/current/plpython-data.html)
 
