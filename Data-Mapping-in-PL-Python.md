@@ -25,3 +25,9 @@
 
 **Note** that logical mismatches between the declared PostgreSQL return type and the Python data type of the actual return object are not flagged; the value will be converted in any case.
 
+### Null, None
+
+* postgreSQL NULL is converted to python None.
+* for more reasonable behaviour we could add `STRICT` variable: if a null value is passed, the function will not be called at all.
+
+ 
