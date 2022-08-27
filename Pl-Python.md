@@ -131,6 +131,7 @@ $$ LANGUAGE plpythonu;
 
 In terms of performance, importing a Python module is an expensive operation and can affect performance. If you are importing the same module frequently, you can use Python global variables to load the module on the first invocation and not require importing the module on subsequent calls. The following PL/Python function uses the GD persistent storage dictionary to avoid importing a module if it has already been imported and is in the GD.
 
+```
 psql=#
    CREATE FUNCTION pytest() returns text as $$ 
       if 'mymodule' not in GD:
@@ -138,6 +139,7 @@ psql=#
         GD['mymodule'] = mymodule
     return GD['mymodule'].sumd([1,2,3])
 $$;
+```
 
 ## Utility Functions
 The command `print` does not work in PL/Python. The Python module `plpy` implements these functions to manage errors and messages.
