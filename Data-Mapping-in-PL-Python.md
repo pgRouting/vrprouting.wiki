@@ -27,7 +27,7 @@
 
 ### Null, None
 
-* postgreSQL NULL is converted to python None.
+* postgreSQL *NULL* is converted to python *None*.
 * for more reasonable behaviour we could add `STRICT` variable: if a null value is passed, the function will not be called at all.
 
  
