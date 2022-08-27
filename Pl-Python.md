@@ -58,6 +58,7 @@ Here 123456 is the OID assigned by POSTGRESQL to this function
 
 ## More information on PL/Python Basics
 * #### [Data Mapping in PL/Python](https://github.com/pgRouting/vrprouting/wiki/Data-Mapping-in-PL-Python)
+* #### [Data Types in PL/Python](https://github.com/pgRouting/vrprouting/wiki/Data-Types-in-PL-Python)
 
 
 
