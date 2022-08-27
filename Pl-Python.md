@@ -56,17 +56,8 @@ Here 123456 is the OID assigned by POSTGRESQL to this function
 
 **Note:** It is advised to treat the input variables to the function as **READ-ONLY**. If its necessary to reassign a value to the input, one must precede with the `global` keyword to obey the scope rules set in python.
 
-### Data Types Mapping
-The following mapping is done internally by postgreSQL.
-
-* PostgreSQL boolean is converted to Python bool.
-* PostgreSQL smallint and int are converted to Python int. PostgreSQL bigint and oid are converted to long in Python 2 and to int in Python 3
-* PostgreSQL real and double are converted to Python float. 
-* PostgreSQL numeric is converted to Python Decimal. This type is imported from the cdecimal package if that is available. Otherwise, decimal.Decimal from the standard library will be used. cdecimal is significantly faster than decimal. In Python 3.3 and up, however, cdecimal has been integrated into the standard library under the name decimal, so there is no longer any difference.
-
-* PostgreSQL bytea is converted to Python str in Python 2 and to bytes in Python 3. In Python 2, the string should be treated as a byte sequence without any character encoding.
-
-* All other data types, including the PostgreSQL character string types, are converted to a Python str. In Python 2, this string will be in the PostgreSQL server encoding; in Python 3, it will be a Unicode string like all strings.
+## More information on PL/Python Basics
+* [Data Mapping in PL/Python](https://github.com/pgRouting/vrprouting/wiki/Data-Mapping-in-PL-Python)
 
 
 
