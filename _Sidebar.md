@@ -3,7 +3,7 @@
 ### vrpRouting Project
 
 * [Website](https://vrp.pgrouting.org/)
-* [Documentation](https://docs.pgrouting.org)
+* [Documentation](https://vrp.pgrouting.org/latest/en/index.html)
 * [Workshop](https://workshop.pgrouting.org)
 * [[Sponsors]]
 
