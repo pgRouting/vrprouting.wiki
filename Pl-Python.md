@@ -108,10 +108,26 @@ rv = plan.execute(["name"], 5)
 
 For more details on database access and trapping errors, refer to [Database Access](https://www.postgresql.org/docs/current/plpython-database.html)
 
+#### GD, SD
+* When you prepare an execution plan using the PL/Python module the plan is automatically saved. See the Postgres Server Programming Interface (SPI) documentation for information about the execution plans https://www.postgresql.org/docs/9.4/spi.html.  
 
+* To make effective use of saved plans across function calls you use one of the Python persistent storage dictionaries SD or GD.
 
+* The global dictionary SD is available to store data between function calls. This variable is private static data. The global dictionary GD is public data, available to all Python functions within a session. Use GD with care.
 
+##### Example use of the SD dictionary:
+```
+CREATE FUNCTION usesavedplan() RETURNS trigger AS $$
+  if SD.has_key("plan"):
+    plan = SD["plan"]
+  else:
+    plan = plpy.prepare("SELECT 1")
+    SD["plan"] = plan
 
+  # rest of function
+$$ LANGUAGE plpythonu;
+```
+## Utility Functions
 
 
 
