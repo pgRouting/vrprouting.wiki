@@ -1,4 +1,4 @@
-### When a PL/Python function is called, its arguments are converted from their PostgreSQL data type to a corresponding Python type:
+### When a PL/Python function is called:
 
 * PostgreSQL boolean is converted to Python bool.
 
@@ -13,7 +13,7 @@
 * All other data types, including the PostgreSQL character string types, are converted to a Python str. In Python 2, this string will be in the PostgreSQL server encoding; in Python 3, it will be a Unicode string like all strings.
 
 
-### When a PL/Python function returns, its return value is converted to the function's declared PostgreSQL return data type as follows:
+### When a PL/Python function returns:
 
 * When the PostgreSQL return type is boolean, the return value will be evaluated for truth according to the Python rules. That is, 0 and empty string are false, but notably 'f' is true.
 
