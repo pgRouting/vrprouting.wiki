@@ -61,6 +61,46 @@ Here 123456 is the OID assigned by POSTGRESQL to this function
 * #### [Data Types in PL/Python](https://github.com/pgRouting/vrprouting/wiki/Data-Types-in-PL-Python)
 
 
+## Database Access
+The PL/Python plpy module provides two Python functions to execute an SQL query and prepare an execution plan for a query, plpy.execute and plpy.prepare. Preparing the execution plan for a query is useful if you run the query from multiple Python functions.
+
+PL/Python also supports the plpy.subtransaction() function to help manage plpy.execute calls in an explicit subtransaction. See [Explicit Subtransactions](https://www.postgresql.org/docs/9.4/plpython-subtransaction.html) in the PostgreSQL documentation for additional information about plpy.subtransaction().
+
+### Execute a query inside python
+```
+plpy.execute(query [, max-rows])
+```
+The result object emulates a list or dictionary object. The result object can be accessed by row number and column name. For example:
+```
+rv = plpy.execute("SELECT * FROM my_table", 5)
+foo = rv[i]["my_column_name"]
+```
+
+#### Input arguments
+* Query: SQL statement to execute
+* max_rows: optional integer limiting the number of rows fetched
+
+#### Output arguments
+Apart from the rows, the result provides these additional methods  
+* nrows(): number of rows processed by the command.
+* status(): The SPI_execute() return value.
+* colnames(): list of column names.
+* coltypes(): list of column type OIDs.
+* coltypmods(): list of type-specific type modifiers for the columns.
+
+### Prepare and Cursor functions
+plpy.prepare prepares the execution plan for a query. It is called with a query string and a list of parameter types, if you have parameter references in the query
+```
+plan = plpy.prepare("SELECT last_name FROM my_users WHERE first_name = $1", ["text"])
+```
+```
+rv = plpy.execute(plan, ["name"], 5)
+or 
+rv = plan.execute(["name"], 5)
+```
+
+
+
 
 
 
