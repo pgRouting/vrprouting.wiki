@@ -88,7 +88,11 @@ Apart from the rows, the result provides these additional methods
 * coltypes(): list of column type OIDs.
 * coltypmods(): list of type-specific type modifiers for the columns.
 
+Note that calling plpy.execute will cause the entire result set to be read into memory. Only use that function when you are sure that the result set will be relatively small. If you don't want to risk excessive memory usage when fetching large results, use plpy.cursor rather than plpy.execute.
+
 ### Prepare and Cursor functions
+#### `plpy.prepare`
+
 plpy.prepare prepares the execution plan for a query. It is called with a query string and a list of parameter types, if you have parameter references in the query
 ```
 plan = plpy.prepare("SELECT last_name FROM my_users WHERE first_name = $1", ["text"])
@@ -98,7 +102,11 @@ rv = plpy.execute(plan, ["name"], 5)
 or 
 rv = plan.execute(["name"], 5)
 ```
+#### `plpy.cursor`
+* The plpy.cursor function accepts the same arguments as plpy.execute (except for the row limit) and returns a cursor object, which allows you to process large result sets in smaller chunks.
+* The cursor object provides a fetch method that accepts an integer parameter and returns a result object. Each time you call fetch, the returned object will contain the next batch of rows, never larger than the parameter value. Once all rows are exhausted, fetch starts returning an empty result object
 
+For more details on database access and trapping errors, refer to [Database Access](https://www.postgresql.org/docs/current/plpython-database.html)
 
 
 
