@@ -156,7 +156,7 @@ The message functions plpy.error and plpy.fatal raise a Python exception which, 
 
 For More Information refer to [Utility Functions](https://www.postgresql.org/docs/current/plpython-util.html)
 
-### References
+## References
 * https://greenplum.docs.pivotal.io/6-3/analytics/pl_python.html
 * https://www.postgresql.org/docs/current/plpython.html
 * https://stackoverflow.com/questions/8032293/how-to-install-3rd-party-module-for-postgres-pl-python
